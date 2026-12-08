@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Paper workbench",
+    "description": "A reading workbench for computer-vision papers: translation, passage location, method-figure parsing, and terminology help in one right-sidebar panel.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,4 @@
+- insert:
+    - id: paper-bench
+      name: '@local/dsh-paper-bench'
+      config: {}

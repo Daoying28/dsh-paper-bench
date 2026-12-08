@@ -1,0 +1,4 @@
+# Keep one line-ending convention across machines.
+* text=auto eol=lf
+*.png binary
+*.svg text eol=lf

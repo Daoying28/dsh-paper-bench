@@ -1,0 +1,12 @@
+# Dependencies are installed per machine, not committed.
+node_modules/
+
+# Development debug harnesses (kept in the working tree, not in the repo).
+spike-*.mjs
+
+# Scratch output from those harnesses.
+*.out.txt
+spike/
+
+# Per-machine state written next to the plugin by some tools.
+plugin-status.json
