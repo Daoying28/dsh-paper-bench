@@ -14,7 +14,8 @@ import { registerApi } from './lib/api.js'
 import { searchBlocks } from './lib/locate.js'
 import { migrateLegacyLibrary } from './lib/migrate.js'
 import { listTerms, readGlossary, removeTerm, setTerm, writeGlossary } from './lib/glossary.js'
-import { libraryRoot } from './lib/paths.js'
+import { loadSettings } from './lib/settings.js'
+import { libraryRoot, outputRoot } from './lib/paths.js'
 import { listPapers, loadCurrent, readBlocks, readMeta, saveCurrent, sectionLabels } from './lib/store.js'
 
 export const inject = ['commands', 'tools', 'systemPrompt']
@@ -37,6 +38,9 @@ export function apply(ctx) {
 
   const ready = (async () => {
     try {
+      const settings = await loadSettings(message => console.error('[paper-bench] ' + message))
+      if (settings.outputRoot !== undefined) diagnostics.settingsOutputRoot = settings.outputRoot
+      diagnostics.outputRoot = outputRoot()
       const moved = await migrateLegacyLibrary(message => console.error('[paper-bench] ' + message))
       if (moved.moved > 0) diagnostics.migrated = moved.moved
       const id = await loadCurrent()

@@ -48,7 +48,7 @@ E:\Article\paper\
 ```
 
 - 文件夹名取自论文标题，非法字符替换为空格，超过 80 字符截断；同名论文自动加 ` (2)`。同一个 PDF 换路径重新载入时按文件大小复用原文件夹，不会产生副本目录。
-- `PAPER_BENCH_ROOT` 可覆盖根目录；没有 E 盘的机器回落到 `$DSH_HOME\paper-bench\papers`。
+- 输出根目录按顺序取：`PAPER_BENCH_ROOT` → `$DSH_HOME\paper-bench\settings.json` 的 `outputRoot` → 存在 E 盘时的 `E:\Article\paper` → `$DSH_HOME\paper-bench\papers`。改 settings 后禁用/启用插件生效。
 - 页面渲染优先用论文目录里的 `source.pdf`，其次用入站时记录的原始路径；两者都不在时会提示重新 `/paper`。设 `PAPER_BENCH_KEEP_SOURCE=0` 可关闭副本。
 - 旧版本存放在 `$DSH_HOME/paper-bench/papers/` 的论文会在插件加载时自动迁移到新根目录，并更新当前论文指针。
 - `$DSH_HOME/paper-bench/` 只保留运行状态：当前论文指针与插件自检文件。

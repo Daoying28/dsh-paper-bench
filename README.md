@@ -70,11 +70,25 @@ pnpm install     # 或 npm install，只装 pdfjs-dist
    └─ figures\fig2.svg   带标注的图 + fig2.ann.json
 ```
 
-`PAPER_BENCH_ROOT` 的取值顺序：
+输出根目录的取值顺序（前面的优先）：
 
 1. 环境变量 `PAPER_BENCH_ROOT`
-2. Windows 且存在 E: 盘 → `E:\Article\paper`
-3. 否则 `<DSH_HOME>\paper-bench\papers`
+2. `%USERPROFILE%\.dsh\paper-bench\settings.json` 里的 `outputRoot`
+3. Windows 且存在 E: 盘 → `E:\Article\paper`
+4. 否则 `<DSH_HOME>\paper-bench\papers`
+
+### 指定盘符 / 目录
+
+GUI 从图标启动，改环境变量要重启应用，所以更推荐写配置文件：
+
+```json
+// %USERPROFILE%\.dsh\paper-bench\settings.json
+{ "outputRoot": "D:\\Papers" }
+```
+
+保存后在 DSH 里**禁用再启用插件**（或重启 DSH）即可生效。目录不存在会自动创建。
+
+换根目录时，旧目录里的论文不会自动搬走：把旧的论文文件夹整体拷到新根目录下，当前论文指针按文件夹名匹配，拷完直接能用；或者重新 `/paper` 一次。诊断文件 `plugin-status.json` 里的 `outputRoot` 会显示当前生效的路径。
 
 所以没有 E 盘的机器会落到 `%USERPROFILE%\.dsh\paper-bench\papers`，功能不受影响。把整篇论文的文件夹拷过去时，`source.pdf` 让页面渲染仍然可用；若想省磁盘，设 `PAPER_BENCH_KEEP_SOURCE=0` 可关掉副本（此时渲染依赖原始 PDF 路径）。
 
