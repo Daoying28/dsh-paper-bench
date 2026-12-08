@@ -60,6 +60,7 @@ pnpm install     # 或 npm install，只装 pdfjs-dist
 ```
 <PAPER_BENCH_ROOT>\
 └─ Selective Contrastive Learning for Weakly Supervised Affordance Grounding\
+   ├─ source.pdf          PDF 副本，整个目录可拷到别的机器继续用
    ├─ meta.json          标题 / 作者 / 摘要 / 章节树 / 图表清单
    ├─ blocks.jsonl       带页码与章节锚点的段落
    ├─ text.txt           页面标记纯文本（可 grep）
@@ -74,6 +75,8 @@ pnpm install     # 或 npm install，只装 pdfjs-dist
 1. 环境变量 `PAPER_BENCH_ROOT`
 2. Windows 且存在 E: 盘 → `E:\Article\paper`
 3. 否则 `<DSH_HOME>\paper-bench\papers`
+
+所以没有 E 盘的机器会落到 `%USERPROFILE%\.dsh\paper-bench\papers`，功能不受影响。把整篇论文的文件夹拷过去时，`source.pdf` 让页面渲染仍然可用；若想省磁盘，设 `PAPER_BENCH_KEEP_SOURCE=0` 可关掉副本（此时渲染依赖原始 PDF 路径）。
 
 删除某个论文文件夹 = 删除该论文的全部资料，不会留下索引残留。运行状态（当前论文指针、`plugin-status.json`）在 `<DSH_HOME>\paper-bench\`。
 
@@ -90,6 +93,7 @@ pnpm install     # 或 npm install，只装 pdfjs-dist
 - 面板报错「后端返回了无法解析的内容」或载入失败：先看 `<DSH_HOME>\paper-bench\plugin-status.json`。
   - `"api": "registered"` 表示接口已挂上；`"no-web-server"` 一般是启动了没有 Web GUI 的 profile。
 - 冷启动时插件可能比 web server 先激活，插件会等待服务出现（最多 60 秒）后再挂载接口，无需手动处理。
+- 页面视图提示「找不到这篇论文的 PDF」：论文目录里没有 `source.pdf`，且入站时的原始路径已失效。用 `/paper` 指向本地 PDF 重新载入即可（会复用同一文件夹，不会产生副本目录）。
 - 接口只在 Web GUI 的同源页面下可用（`http://127.0.0.1:<port>/paper-bench/api`）；桌面窗口用 `file://` 加载时不适用。
 
 ## 开发

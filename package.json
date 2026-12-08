@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-paper-bench",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "description": "Paper workbench for reading computer-vision papers: academic translation, page-anchored location, method-figure annotation, and terminology help over one indexed paper library.",
