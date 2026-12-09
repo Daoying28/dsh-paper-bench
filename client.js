@@ -544,14 +544,12 @@ window.__ModuleLoader__.load({
                         h('div', { style: { fontWeight: 600, marginBottom: 6 } },
                           '图解' + (plan.figure ? ' · ' + plan.figure : '')),
                         plan.summary.length > 0 ? h('div', { style: { ...S.subtle, marginBottom: 8 } }, plan.summary) : null,
-                        plan.regions.map(region => h('div', {
-                          key: region.id,
-                          style: { display: 'flex', gap: 8, padding: '5px 0', borderTop: '1px solid var(--dsw-alias-border-l1)' },
-                        },
-                        h('span', { style: { color: '#e0483a', fontWeight: 600, flex: '0 0 auto', fontSize: 12 } }, region.id + '. ' + region.label),
-                        h('span', { style: { fontSize: 12 } }, region.zh))),
+                        Array.isArray(plan.flow) && plan.flow.length > 0
+                          ? h('div', { style: { ...S.subtle, marginBottom: 10 } }, '流程：' + plan.flow.join(' → '))
+                          : null,
+                        h(PlanList, { plan }),
                         plan.arrows.length > 0
-                          ? h('div', { style: { ...S.tiny, marginTop: 8 } },
+                          ? h('div', { style: { ...S.tiny, marginTop: 10 } },
                             '箭头：' + plan.arrows.map(arrow => arrow.zh).filter(text => text.length > 0).join('；'))
                           : null,
                       )
@@ -593,6 +591,33 @@ window.__ModuleLoader__.load({
       return OPS.find(item => item.key === key) || OPS[0]
     }
 
+    /** Module list of an annotation plan: role, explanation, symbols, caveat. */
+    function PlanList(props) {
+      const plan = props.plan
+      const compact = props.compact === true
+      if (plan === null || plan === undefined) return null
+      const regions = Array.isArray(plan.regions) ? plan.regions : []
+      if (regions.length === 0) return null
+      const size = compact ? 12 : 13
+      return h('div', { style: { display: 'flex', flexDirection: 'column', gap: compact ? 8 : 12 } },
+        regions.map(region => h('div', {
+          key: region.id,
+          style: { borderTop: '1px solid var(--dsw-alias-border-l1)', paddingTop: compact ? 5 : 7 },
+        },
+        h('div', { style: { display: 'flex', gap: 6, alignItems: 'baseline', flexWrap: 'wrap' } },
+          h('span', { style: { color: '#e0483a', fontWeight: 600, fontSize: size } }, region.id + '.'),
+          h('span', { style: { fontWeight: 600, fontSize: size } }, region.label),
+          region.role ? h('span', { style: { ...S.opsHint, fontSize: size - 0.5 } }, '· ' + region.role) : null),
+        region.zh ? h('div', { style: { fontSize: size, color: 'var(--dsw-alias-label-secondary)', marginTop: 2 } }, region.zh) : null,
+        region.detail ? h('div', { style: { fontSize: size, lineHeight: 1.7, marginTop: 3 } }, region.detail) : null,
+        Array.isArray(region.symbols) && region.symbols.length > 0
+          ? h('div', { style: { ...S.opsHint, fontSize: size - 1, marginTop: 3 } }, '符号：' + region.symbols.join('、'))
+          : null,
+        region.gotcha
+          ? h('div', { style: { fontSize: size - 0.5, marginTop: 3, color: 'var(--dsw-alias-state-warn-primary)' } }, '注意：' + region.gotcha)
+          : null)))
+    }
+
     /** One always-visible cell; it switches between its own two functions. */
     function OpsCell(props) {
       const { specs, activeKey, figure, entry, busy } = props
@@ -630,9 +655,7 @@ window.__ModuleLoader__.load({
             h('div', { style: { ...S.opsHint, fontSize: 12.5 } }, 'p.' + hit.page + (hit.section ? ' · ' + hit.section : '')),
             h('div', { style: { fontSize: 13.5, lineHeight: 1.65, color: 'var(--dsw-alias-label-secondary)' } }, hit.snippet)))) : null,
           plan !== null && Array.isArray(plan.regions) && plan.regions.length > 0
-            ? h('div', null, plan.regions.map(region => h('div', { key: region.id, style: { display: 'flex', gap: 6, padding: '2px 0' } },
-              h('span', { style: { color: '#e0483a', fontWeight: 600, fontSize: 12.5, flex: '0 0 auto' } }, region.id + '.'),
-              h('span', { style: { fontSize: 13 } }, region.label + '：' + region.zh))))
+            ? h(PlanList, { plan, compact: true })
             : null,
         ),
       )
